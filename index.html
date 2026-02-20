@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika Milliy Sertifikati | Rasmiy Simulyator 2026</title>
+    <meta name="description"
+        content="O'zbekiston Respublikasi Matematika Milliy Sertifikati rasmiy simulyatori. 40 ta haqiqiy savol, 150 daqiqa, A+ daraja.">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader-content">
+            <div class="loader-emblem">
+                <div class="loader-ring"></div>
+                <div class="loader-ring r2"></div>
+                <div class="loader-icon">∑</div>
+            </div>
+            <h1 class="loader-title">MATEMATIKA MILLIY SERTIFIKATI</h1>
+            <p class="loader-sub">Simulyator yuklanmoqda...</p>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARTICLES -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- ====== HOME PAGE ====== -->
+    <div id="homePage" class="page" style="display:none;">
+        <div class="container">
+            <header class="hero">
+                <div class="hero-glow"></div>
+                <div class="hero-badge">O'ZBEKISTON RESPUBLIKASI</div>
+                <h1 class="hero-title">MATEMATIKA<br>MILLIY SERTIFIKATI</h1>
+                <p class="hero-year">2026-yil uchun rasmiy simulyator</p>
+                <div class="hero-divider"></div>
+                <p class="hero-desc">40 ta haqiqiy savol · 150 daqiqa · Milliy standart</p>
+            </header>
+
+            <div class="info-grid">
+                <div class="info-card" style="--delay:0.1s">
+                    <div class="info-card-icon">📝</div>
+                    <div class="info-card-title">40 ta savol</div>
+                    <div class="info-card-desc">30 ta test + 10 ta ochiq javob<br>8 ta mavzu bo'yicha</div>
+                </div>
+                <div class="info-card" style="--delay:0.2s">
+                    <div class="info-card-icon">⏱️</div>
+                    <div class="info-card-title">150 daqiqa</div>
+                    <div class="info-card-desc">2 soat 30 daqiqa<br>Real-time countdown</div>
+                </div>
+                <div class="info-card" style="--delay:0.3s">
+                    <div class="info-card-icon">🎓</div>
+                    <div class="info-card-title">Sertifikat</div>
+                    <div class="info-card-desc">A+ dan C gacha daraja<br>PDF yuklab olish</div>
+                </div>
+                <div class="info-card" style="--delay:0.4s">
+                    <div class="info-card-icon">🏆</div>
+                    <div class="info-card-title">Grant tavsiya</div>
+                    <div class="info-card-desc">70+ ball — grantga<br>Haqiqiy baholash</div>
+                </div>
+            </div>
+
+            <div class="topics-section glass-card">
+                <h2 class="section-title">📚 Imtihon mavzulari</h2>
+                <div class="topics-grid">
+                    <span class="topic-badge">Sonlar va amallar</span>
+                    <span class="topic-badge">Algebra</span>
+                    <span class="topic-badge">Geometriya</span>
+                    <span class="topic-badge">Funksiyalar</span>
+                    <span class="topic-badge">Matematik analiz</span>
+                    <span class="topic-badge">Kombinatorika</span>
+                    <span class="topic-badge">Ehtimollik</span>
+                    <span class="topic-badge">Logika</span>
+                </div>
+            </div>
+
+            <div class="scoring-section glass-card">
+                <h2 class="section-title">📊 Baholash tizimi</h2>
+                <div class="score-table">
+                    <div class="score-row gold">
+                        <div class="score-grade">A+ (70-100)</div>
+                        <div class="score-desc">🏆 Eng yuqori — Grantga tavsiya</div>
+                    </div>
+                    <div class="score-row orange">
+                        <div class="score-grade">A (65-69)</div>
+                        <div class="score-desc">🥇 Yuqori daraja</div>
+                    </div>
+                    <div class="score-row silver">
+                        <div class="score-grade">B+ (60-64)</div>
+                        <div class="score-desc">🥈 Yaxshi daraja</div>
+                    </div>
+                    <div class="score-row blue">
+                        <div class="score-grade">B (55-59)</div>
+                        <div class="score-desc">📘 O'rtacha daraja</div>
+                    </div>
+                    <div class="score-row green">
+                        <div class="score-grade">C+ (50-54)</div>
+                        <div class="score-desc">📗 Qoniqarli</div>
+                    </div>
+                    <div class="score-row dark">
+                        <div class="score-grade">C (46-49)</div>
+                        <div class="score-desc">📙 Minimal daraja</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="start-section">
+                <div class="glass-card start-card">
+                    <h2 class="section-title">🚀 Testni boshlash</h2>
+                    <div class="input-group">
+                        <label for="userName">Ismingizni kiriting:</label>
+                        <input type="text" id="userName" placeholder="Masalan: Abdullayev Jasur" maxlength="50"
+                            autocomplete="off">
+                    </div>
+                    <button id="startBtn" class="glow-btn" onclick="startTest()">
+                        <span>TESTNI BOSHLASH</span>
+                        <div class="btn-shine"></div>
+                    </button>
+                    <p class="start-note">⚠️ Test boshlangandan so'ng vaqt hisoblanadi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== TEST PAGE ====== -->
+    <div id="testPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="test-header">
+                <div class="timer-section">
+                    <svg class="timer-svg" viewBox="0 0 120 120">
+                        <circle class="timer-bg" cx="60" cy="60" r="54" />
+                        <circle id="timerCircle" class="timer-fg" cx="60" cy="60" r="54" />
+                    </svg>
+                    <div class="timer-text" id="timerText">150:00</div>
+                </div>
+                <div class="test-info">
+                    <div class="test-progress-text">Savol <span id="currentQNum">1</span> / <span
+                            id="totalQNum">40</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="test-meta">Javob berilgan: <span id="answeredCount">0</span> / 40 &nbsp;|&nbsp; Mavzu:
+                        <span id="currentTopic">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-area" id="questionArea">
+                <div class="question-card" id="questionCard">
+                    <div class="q-header">
+                        <span class="q-number" id="qNumber">Savol 1</span>
+                        <span class="q-type" id="qType">Test</span>
+                    </div>
+                    <div class="q-text" id="qText"></div>
+                    <div class="q-options" id="qOptions"></div>
+                </div>
+            </div>
+
+            <div class="test-nav">
+                <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">⬅️ Oldingisi</button>
+                <div class="q-map-toggle" onclick="toggleQMap()">📋 Savollar xaritasi</div>
+                <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Keyingisi ➡️</button>
+            </div>
+
+            <div class="q-map" id="qMap" style="display:none;">
+                <div class="q-map-grid" id="qMapGrid"></div>
+            </div>
+
+            <div class="finish-section">
+                <button class="finish-btn" onclick="finishTest()">✅ Testni yakunlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== RESULT PAGE ====== -->
+    <div id="resultPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="result-hero">
+                <div class="result-glow"></div>
+                <p class="result-label">IMTIHON NATIJASI</p>
+                <div class="result-score" id="resultScore">0</div>
+                <p class="result-of">100 dan</p>
+                <div class="result-grade" id="resultGrade"></div>
+                <p class="result-rec" id="resultRec"></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card correct">
+                    <div class="stat-num" id="statCorrect">0</div>
+                    <div class="stat-label">To'g'ri</div>
+                </div>
+                <div class="stat-card wrong">
+                    <div class="stat-num" id="statWrong">0</div>
+                    <div class="stat-label">Noto'g'ri</div>
+                </div>
+                <div class="stat-card answered">
+                    <div class="stat-num" id="statAnswered">0</div>
+                    <div class="stat-label">Javob berilgan</div>
+                </div>
+                <div class="stat-card skipped">
+                    <div class="stat-num" id="statSkipped">0</div>
+                    <div class="stat-label">Javobsiz</div>
+                </div>
+            </div>
+
+            <div class="topics-result glass-card">
+                <h2 class="section-title">📊 Mavzular bo'yicha natija</h2>
+                <div id="topicBars"></div>
+            </div>
+
+            <div id="certSection" class="cert-section" style="display:none;">
+                <h2 class="section-title" style="text-align:center;margin-bottom:1.5rem;">🎓 Sizning sertifikatingiz
+                </h2>
+                <canvas id="certCanvas" width="900" height="640"></canvas>
+                <button class="glow-btn cert-dl-btn" onclick="downloadCert()">
+                    <span>📥 Sertifikatni yuklab olish</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+
+            <div class="answers-section glass-card">
+                <div class="answers-toggle" onclick="toggleAnswers()">
+                    <h2 class="section-title" style="margin:0;cursor:pointer;">📋 Barcha javoblarni ko'rish ▼</h2>
+                </div>
+                <div id="answersDetail" style="display:none;margin-top:1rem;"></div>
+            </div>
+
+            <div class="restart-section">
+                <button class="glow-btn" onclick="restartTest()">
+                    <span>🔄 Qayta test topshirish</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // === KOD HIMOYASI ===
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) e.preventDefault();
+            if (e.ctrlKey && (e.key === 's' || e.key === 'S')) e.preventDefault();
+        });
+        document.addEventListener('keypress', e => { if (e.key === 'F12') e.preventDefault(); });
+    </script>
+</body>
+
+</html>
